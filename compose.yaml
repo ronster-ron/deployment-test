@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: ./nestjs
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+    ports:
+      - "3001:3001"
+
+  web:
+    build:
+      context: ./nextjs
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
