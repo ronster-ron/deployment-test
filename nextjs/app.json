@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "d62ae0ec-b5a2-4898-8eb4-8b9225d5e64b"
+      }
+    },
+    "android": {
+      "package": "com.ronironster.myapp"
+    },
+    "ios": {
+      "bundleIdentifier": "com.ronironster.myapp",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
